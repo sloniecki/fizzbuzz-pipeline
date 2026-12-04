@@ -1,0 +1,57 @@
+name: FizzBuzz CI
+
+on:
+  pull_request:
+    branches: [main]
+
+
+permissions:
+  contents: read
+
+jobs:
+  python-ci:
+    uses: ./.github/workflows/reusable-python-ci.yml
+    with:
+      python-version: "3.12"
+      coverage-threshold: 100
+
+  runtime-validation:
+    name: Runtime Validation
+    needs: python-ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Execute FizzBuzz
+        run: python -m src.fizzbuzz
+
+  quality-gate:
+    name: Quality Gate
+    needs:
+      - python-ci
+      - runtime-validation
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Evaluate quality checks
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          echo "$RESULTS"
+
+          if ! jq -e 'all(.[]; . == "success")' <<< "$RESULTS"; then
+            echo "Quality Gate FAILED"
+            exit 1
+          fi
+
+          echo "Quality Gate PASSED"
