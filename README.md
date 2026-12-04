@@ -1,5 +1,5 @@
 # FizzBuzz Pipeline
-
+[![FizzBuzz CI](https://github.com/sloniecki/fizzbuzz-pipeline/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sloniecki/fizzbuzz-pipeline/actions/workflows/ci.yml)
 A Python implementation of FizzBuzz with an automated, reusable CI pipeline.
 
 ## Requirements
