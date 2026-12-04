@@ -6,7 +6,7 @@ def fizzbuzz(number: int) -> str:
         return "Fizz"
 
     if number % 5 == 0:
-        return "Buzz"
+        return "test"
 
     return str(number)
 
