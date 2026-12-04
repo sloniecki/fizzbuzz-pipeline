@@ -1,0 +1,17 @@
+name: FizzBuzz CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python-ci:
+    uses: ./.github/workflows/reusable-python-ci.yml
+    with:
+      python-version: "3.12"
+      coverage-threshold: 100
