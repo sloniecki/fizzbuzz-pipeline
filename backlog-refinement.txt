@@ -1,0 +1,26 @@
+BACKLOG REFINEMENT
+
+1. Configurable FizzBuzz rules and range
+   Value: Improve flexibility without modifying application code.
+   Priority: Medium
+   Estimate: 3 SP
+   Acceptance Criteria: Users can configure the number range and divisibility rules.
+
+2. Automated security scanning
+   Value: Identify security vulnerabilities early in the development lifecycle.
+   Priority: High
+   Estimate: 2 SP
+   Acceptance Criteria: The pipeline performs code and dependency scanning and fails when the defined security policy is violated.
+
+3. Enhanced pipeline reporting
+   Value: Improve developer feedback and simplify troubleshooting.
+   Priority: Medium
+   Estimate: 2 SP
+   Acceptance Criteria: Test results, coverage and quality gate status are available in the pipeline summary.
+
+4. Centralised reusable workflows
+   Value: Standardise engineering practices and reduce pipeline duplication across teams.
+   Priority: Medium
+   Estimate: 3 SP
+   Acceptance Criteria: Reusable workflows are maintained in a dedicated repository, versioned and consumed by multiple projects.
+
