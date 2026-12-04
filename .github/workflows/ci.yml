@@ -33,3 +33,26 @@ jobs:
 
       - name: Execute FizzBuzz
         run: python -m src.fizzbuzz
+
+  quality-gate:
+    name: Quality Gate
+    needs:
+      - python-ci
+      - runtime-validation
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Evaluate quality checks
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          echo "$RESULTS"
+
+          if ! jq -e 'all(.[]; . == "success")' <<< "$RESULTS"; then
+            echo "Quality Gate FAILED"
+            exit 1
+          fi
+
+          echo "Quality Gate PASSED"
